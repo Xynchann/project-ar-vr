@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VR Dental Simulator — Karies Gigi</title>
+
+    <!-- A-Frame & Addons -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <!-- Physics System (wajib untuk grabbable/dynamic-body) -->
+    <script src="https://cdn.jsdelivr.net/npm/aframe-physics-system@4.0.1/dist/aframe-physics-system.min.js"></script>
+    <!-- Super Hands -->
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-super-hands-component@4.0.5/dist/aframe-super-hands.min.js"></script>
+    <script src="index.js"></script>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      #loading {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #8dd9ff;
+        font-family: sans-serif;
+        color: #00475f;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="loading">🦷 Memuat ruang dokter gigi...</div>
+
+    <a-scene
+      physics="debug: false; gravity: -9.8"
+      background="color: #b7e9ff"
+      renderer="colorManagement: true"
+      vr-mode-ui="enabled: true"
+    >
+      <!-- ====== ASET ====== -->
+      <a-assets>
+        <a-asset-item id="ruangModel" src="assets/ruang3.glb"></a-asset-item>
+        <a-asset-item id="handLeft" src="assets/kiri.glb"></a-asset-item>
+        <a-asset-item id="handRight" src="assets/kanan.glb"></a-asset-item>
+        <a-asset-item id="tool0" src="assets/tool0.glb"></a-asset-item>
+        <a-asset-item id="tool1" src="assets/tool1.glb"></a-asset-item>
+        <a-asset-item id="tool2" src="assets/tool2.glb"></a-asset-item>
+        <a-asset-item id="tool3" src="assets/tool3.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- ====== RUANG ====== -->
+      <a-entity gltf-model="#ruangModel" position="0 0 0" scale="1 1 1" static-body></a-entity>
+
+      <!-- ====== PERALATAN DOKTER GIGI (lebih kecil & bisa digerakkan) ====== -->
+      <a-entity gltf-model="#tool0" position="1.2 1 -1" scale="0.25 0.25 0.25"
+                class="interactable" grabbable dynamic-body></a-entity>
+
+      <a-entity gltf-model="#tool1" position="1.5 1 -1.2" scale="0.25 0.25 0.25"
+                class="interactable" grabbable dynamic-body></a-entity>
+
+      <a-entity gltf-model="#tool2" position="1.8 1 -1.4" scale="0.25 0.25 0.25"
+                class="interactable" grabbable dynamic-body></a-entity>
+
+      <a-entity gltf-model="#tool3" position="2.1 1 -1.6" scale="0.25 0.25 0.25"
+                class="interactable" grabbable dynamic-body></a-entity>
+
+      <!-- ====== CAHAYA ====== -->
+      <a-entity light="type: ambient; intensity: 0.4; color: #ffffff"></a-entity>
+      <a-entity light="type: directional; intensity: 0.6; color: #ffffff" position="0 4 4"></a-entity>
+
+      <!-- ====== LAMPU PLAFON ====== -->
+      <a-entity id="lampuPlafon" position="0 4.8 0">
+        <a-cylinder height="0.2" radius="0.4" color="#ffffff"
+                    material="emissive: #fffbe8; emissiveIntensity: 2; shader: standard"></a-cylinder>
+        <a-entity light="type: spot; angle: 70; penumbra: 0.5; intensity: 2; distance: 15; decay: 1; color: #ffffff"
+                  position="0 -0.1 0" rotation="-90 0 0"></a-entity>
+      </a-entity>
+
+      <!-- ====== KAMERA & TANGAN ====== -->
+      <a-entity id="rig" position="0 1.75 3">
+        <a-entity
+          id="camera"
+          camera
+          look-controls="pointerLockEnabled: true"
+          wasd-controls
+          position="5 5 5"
+        >
+          <!-- Tangan kanan bisa grab -->
+          <a-entity
+            id="hand"
+            super-hands
+            sphere-collider="objects: .interactable"
+            position="0 0 -0.5"
+            geometry="primitive: sphere; radius: 0.02"
+            material="opacity: 0"
+          ></a-entity>
+        </a-entity>
+      </a-entity>
+
+      <!-- LANGIT -->
+      <a-sky color="#d4f3ff"></a-sky>
+    </a-scene>
+  </body>
+</html>
